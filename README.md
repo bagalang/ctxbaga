@@ -35,3 +35,7 @@ c = ctx_from_grpc_timeout(c, "100m")?
 ```
 
 Depends on **statusbaga** for error codes. No child-tree auto-cancel yet.
+
+## License
+
+[MIT](LICENSE) — Copyright (c) 2026 Dim Gigov.

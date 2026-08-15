@@ -2,6 +2,24 @@
 
 **Context** lite — Go's `context` for deadlines, cancel, and string values.
 
+This repository is the package. The compiler, `std`, and `statusbaga`
+stay in the baga language monorepo. Check this tree out as
+`app-product/ctxbaga` there (git submodule) so path deps and
+`-I app-product` keep working.
+
+## Checkout
+
+Inside a baga language clone:
+
+```bash
+git submodule update --init app-product/ctxbaga
+# or, first time from a fresh baga tree without the submodule recorded:
+git clone git@github.com:bagalang/ctxbaga.git app-product/ctxbaga
+```
+
+`sandak.toml` keeps path deps (`../../std`, `../statusbaga`).
+`tests/ctx_test.baga` stays in baga.
+
 ```baga
 let mut c = ctx_background()
 c = ctx_with_timeout(c, 5000)?          // 5s deadline (monotonic)

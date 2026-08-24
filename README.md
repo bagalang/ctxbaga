@@ -1,6 +1,6 @@
 # ctxbaga
 
-**Context** lite — Go's `context` for deadlines, cancel, and string values.
+**Context** lite — Go's `context` for deadlines, cancel, and string values. **0.2.0**
 
 This repository is the package. The compiler, `std`, and `statusbaga`
 stay in the baga language monorepo. Check this tree out as
@@ -30,7 +30,8 @@ if ctx_done(c)? == 1 {
     let err = ctx_err(c)?               // Status Canceled / DeadlineExceeded
 }
 c = ctx_cancel(c)
-// from inbound gRPC:
+ctx_remaining_ms(c)?                // 0 once canceled
+let d = ctx_without_cancel(c)       // values kept; deadline/cancel cleared
 c = ctx_from_grpc_timeout(c, "100m")?
 ```
 
